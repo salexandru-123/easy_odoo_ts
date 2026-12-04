@@ -43,9 +43,13 @@ type OdooFieldTypeMap = {
 
 type OdooFieldType = keyof OdooFieldTypeMap;
 
-type Field = string;
+export type ModelClass = (typeof Models)[keyof typeof Models];
 
-export type OdooDomain = [Field, Operator, any][] | [];
+type Field<T extends ModelClass> = keyof T & string; //ModelField<InstanceType<T>>;
+
+type FieldType<T extends ModelClass> = keyof T;
+
+export type OdooDomain<T extends ModelClass> = [Field<T>, Operator, FieldType<T>][] | [];
 
 export type OdooOptions = {
     limit?: number;
@@ -65,7 +69,7 @@ type RemoveModelSuffix<S extends string> = S extends `${infer Name}Model`
     ? UncapitalizeFirst<Name>
     : UncapitalizeFirst<S>;
 
-export type ModelConstructor = new (client: OdooClient) => BaseOdooModel<object>;
+export type ModelConstructor = new (client: OdooClient) => BaseOdooModel<ModelClass>;
 
 export type ModelRegistry = typeof Models;
 
