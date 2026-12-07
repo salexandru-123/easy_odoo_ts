@@ -56,6 +56,7 @@ NEEDS_TAG=`git describe --contains $GIT_COMMIT 2>/dev/null`
 if [ -z "$NEEDS_TAG" ]; then
     # npm version $NEW_TAG
     # npm publish --access public
+    git tag $NEW_TAG
     echo "Tagged with $NEW_TAG"
     git push --tags
     git push
