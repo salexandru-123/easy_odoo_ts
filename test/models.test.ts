@@ -17,7 +17,6 @@ describe('ProductProduct', () => {
         odoo = await Odoo.connect(cfg);
 
         model = odoo.models.productProduct;
-        model.searchRead([['uom_id', '=', '']]);
     });
 
     afterEach(() => {

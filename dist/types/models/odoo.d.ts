@@ -12,12 +12,8 @@ export declare abstract class BaseOdooModel<T extends object> {
     read<K extends T>(ids: number[]): Promise<K[]>;
     write(ids: number[], values: Partial<T>): Promise<boolean>;
     unlink(ids: number[]): Promise<boolean>;
-    searchRead<K extends T>(domain?: OdooDomain, opts?: OdooOptions): Promise<K[]>;
-    searchCount(domain?: OdooDomain): Promise<number>;
-    search(domain?: OdooDomain, opts?: OdooOptions): Promise<number[]>;
-    execute<K extends T | unknown>(
-        method: string,
-        domain?: OdooDomain,
-        opts?: OdooOptions,
-    ): Promise<K>;
+    searchRead<K extends T>(domain?: OdooDomain<K>, opts?: OdooOptions): Promise<K[]>;
+    searchCount(domain?: OdooDomain<T>): Promise<number>;
+    search(domain?: OdooDomain<T>, opts?: OdooOptions): Promise<number[]>;
+    execute<K extends T>(method: string, domain?: OdooDomain<K>, opts?: OdooOptions): Promise<K>;
 }

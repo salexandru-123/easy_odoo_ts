@@ -1,7 +1,7 @@
 import { OdooClient } from 'odoo-xmlrpc-ts';
-import { ModelClass, OdooDomain, OdooOptions } from '../types/base';
+import { OdooDomain, OdooOptions } from '../types/base';
 
-export abstract class BaseOdooModel<T extends ModelClass> {
+export abstract class BaseOdooModel<T extends object> {
     protected abstract readonly model: string;
 
     /**
@@ -25,7 +25,7 @@ export abstract class BaseOdooModel<T extends ModelClass> {
         return await this.client.unlink(this.model, ids);
     }
 
-    async searchRead<K extends T>(domain?: OdooDomain<T>, opts?: OdooOptions): Promise<K[]> {
+    async searchRead<K extends T>(domain?: OdooDomain<K>, opts?: OdooOptions): Promise<K[]> {
         return this.client.searchRead<K>(this.model, domain || [], opts);
     }
 
@@ -37,9 +37,9 @@ export abstract class BaseOdooModel<T extends ModelClass> {
         return this.client.search(this.model, domain || [], opts);
     }
 
-    async execute<K extends T | unknown>(
+    async execute<K extends T>(
         method: string,
-        domain?: OdooDomain<T>,
+        domain?: OdooDomain<K>,
         opts?: OdooOptions,
     ): Promise<K> {
         return this.client.execute<K>(this.model, method, domain, opts);

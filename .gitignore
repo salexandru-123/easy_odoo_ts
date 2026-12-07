@@ -3,3 +3,5 @@ node_modules/
 coverage/
 scripts/
 .tests/
+types/extra/*
+models/extra/*
