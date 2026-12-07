@@ -22,9 +22,11 @@ type Operator =
     | 'any'
     | 'not any';
 export type Field<T extends object> = keyof T & string;
-export type OdooDomain<T extends object> = {
-    [K in keyof T & string]: [K, Operator, T[K] | T[K][]];
-}[keyof T & string][];
+type Term<T> = keyof T & string;
+export type OdooDomainBase<T extends object, K extends Term<T> = Term<T>> = K extends keyof T
+    ? [K, Operator, T[K] | T[K][] | boolean]
+    : never;
+export type OdooDomain<T extends object> = OdooDomainBase<T>[];
 export type OdooOptions = {
     limit?: number;
     fields?: string[];
