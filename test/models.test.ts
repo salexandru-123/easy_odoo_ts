@@ -1,9 +1,9 @@
 import { OdooClient } from 'odoo-xmlrpc-ts';
-import { ProductProductModel, ProductTemplateModel } from '../src/models/';
+import { ProductProductModel } from '../src/models/';
 import { Odoo } from '../src/client/Odoo';
 describe('ProductProduct', () => {
     let odoo: Odoo;
-    let model: ProductTemplateModel;
+    let model: ProductProductModel;
     let authenticate: jest.SpyInstance;
     beforeEach(async () => {
         authenticate = jest.spyOn(OdooClient.prototype, 'authenticate').mockResolvedValue(1);
@@ -15,6 +15,7 @@ describe('ProductProduct', () => {
         };
 
         odoo = await Odoo.connect(cfg);
+        model = odoo.models.productProduct;
     });
 
     afterEach(() => {
