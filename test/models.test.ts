@@ -75,4 +75,17 @@ describe('ProductProduct', () => {
         expect(searchCount).toHaveBeenCalledWith('product.product', []);
         expect(search).toHaveBeenCalledWith('product.product', [], options);
     });
+
+    it('delegates to execute any command to Odoo', async () => {
+        const execute = jest.spyOn(OdooClient.prototype, 'execute').mockResolvedValue([42]);
+
+        await expect(model.execute('test', [['active', '=', true]])).resolves.toEqual([42]);
+
+        expect(execute).toHaveBeenCalledWith(
+            'product.product',
+            'test',
+            [['active', '=', true]],
+            undefined,
+        );
+    });
 });
