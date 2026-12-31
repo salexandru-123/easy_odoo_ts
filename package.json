@@ -75,6 +75,7 @@
     },
     "type": "commonjs",
     "dependencies": {
+        "easy_odoo_ts": "link:",
         "jest": "^30.5.2",
         "odoo-xmlrpc-ts": "^1.3.0",
         "ts-node": "^10.9.2",

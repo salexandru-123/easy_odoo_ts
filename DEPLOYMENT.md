@@ -1,6 +1,6 @@
 # Deployment Guide(For Contributors/Maintainers)
 
-This document outlines the process for deploying new versions of `odoo-xmlrpc-ts` to npm and GitHub Packages.
+This document outlines the process for deploying new versions of `easy_odoo_ts` to npm and GitHub Packages.
 
 ## Prerequisites
 
@@ -31,13 +31,18 @@ We use GitHub Actions for automated deployments. The process is triggered when a
 }
 ```
 
+OR
+
+```bash
+pnpm version [patch | minor | major]
+```
+
 2. Create and push a new git tag:
 
 ```bash
 git add .
 git commit -m "chore: prepare vX.Y.Z release"
-git tag vX.Y.Z
-git push origin main --tags
+git push origin main --follow-tags
 ```
 
 3. Create a new release on GitHub:
@@ -55,28 +60,6 @@ The GitHub Actions workflow will automatically:
 - Build the package
 - Publish to npm registry
 
-## Manual Deployment
-
-If you need to deploy manually:
-
-1. Build the package:
-
-```bash
-pnpm run build
-```
-
-2. Test the build locally:
-
-```bash
-pnpm pack
-```
-
-3. Publish to npm:
-
-```bash
-pnpm publish --access public
-```
-
 ## Version Guidelines
 
 We follow semantic versioning (MAJOR.MINOR.PATCH):
@@ -90,15 +73,15 @@ We follow semantic versioning (MAJOR.MINOR.PATCH):
 After deployment, verify the package is available:
 
 ```bash
-npm info odoo-xmlrpc-ts
+npm info easy_odoo_ts
 ```
 
 Users can then install the package using:
 
 ```bash
-npm install odoo-xmlrpc-ts
+npm install easy_odoo_ts
 # or
-pnpm add odoo-xmlrpc-ts
+pnpm add easy_odoo_ts
 ```
 
 ## Troubleshooting
