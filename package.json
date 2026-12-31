@@ -1,7 +1,7 @@
 {
     "name": "easy_odoo_ts",
     "version": "2.2.4",
-    "description": "An Odoo Package wrapper to easily work with your odoo instances through code.",
+    "description": "A TypeScript and Node.js client for the Odoo ERP API. Easily connect to Odoo instances, interact with Odoo models, and integrate Odoo ERP functionality into your applications using XML-RPC.",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.js",
     "types": "./dist/types/index.d.ts",
@@ -16,7 +16,7 @@
         "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
         "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
         "prepare": "husky",
-        "prepublishOnly": "pnpm test && pnpm run lint ",
+        "prepublishOnly": "pnpm run type-check && pnpm test && pnpm run lint && pnpm run build",
         "preversion": "pnpm run lint",
         "postversion": "git push && git push --tags",
         "clean": "rm -rf dist",
@@ -31,8 +31,25 @@
         "*.{js,ts,jsx,tsx,json,css,md}": "prettier --write"
     },
     "keywords": [
+        "odoo",
+        "odoo-erp",
+        "odoo-api",
+        "odoo-client",
+        "odoo-integration",
+        "odoo-xmlrpc",
+        "odoo-typescript",
+        "odoo-library",
+        "odoo-node",
         "typescript",
-        "odoo"
+        "nodejs",
+        "javascript",
+        "xmlrpc",
+        "xml-rpc",
+        "erp",
+        "erp-integration",
+        "api-client",
+        "business-management",
+        "automation"
     ],
     "homepage": "https://github.com/salexandru-123/easy_odoo_ts#readme",
     "bugs": {
@@ -44,24 +61,24 @@
     },
     "exports": {
         ".": {
+            "types": "./dist/types/index.d.ts",
             "import": "./dist/esm/index.js",
-            "require": "./dist/cjs/index.js",
-            "types": "./dist/types/index.d.ts"
+            "require": "./dist/cjs/index.js"
         },
         "./client": {
+            "types": "./dist/types/client.d.ts",
             "import": "./dist/esm/client.js",
-            "require": "./dist/cjs/client.js",
-            "types": "./dist/types/client.d.ts"
+            "require": "./dist/cjs/client.js"
         },
         "./types": {
+            "types": "./dist/types/types.d.ts",
             "import": "./dist/esm/types.js",
-            "require": "./dist/cjs/types.js",
-            "types": "./dist/types/types.d.ts"
+            "require": "./dist/cjs/types.js"
         },
         "./errors": {
+            "types": "./dist/types/errors.d.ts",
             "import": "./dist/esm/errors.js",
-            "require": "./dist/cjs/errors.js",
-            "types": "./dist/types/errors.d.ts"
+            "require": "./dist/cjs/errors.js"
         }
     },
     "author": "Stefan Alexandru Soreanu",
@@ -75,13 +92,12 @@
     },
     "type": "commonjs",
     "dependencies": {
-        "easy_odoo_ts": "link:",
-        "jest": "^30.5.2",
         "odoo-xmlrpc-ts": "^1.3.0",
-        "ts-node": "^10.9.2",
         "xmlrpc": "^1.3.2"
     },
     "devDependencies": {
+        "ts-node": "^10.9.2",
+        "jest": "^30.5.2",
         "@types/jest": "^29.5.14",
         "@types/node": "^22.9.0",
         "@types/xmlrpc": "^1.3.10",
@@ -94,5 +110,10 @@
         "prettier": "^3.3.3",
         "ts-jest": "^29.2.5",
         "typescript": "^5.6.3"
-    }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ]
 }
