@@ -1,6 +1,6 @@
 {
     "name": "easy_odoo_ts",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "description": "A TypeScript and Node.js client for the Odoo ERP API. Easily connect to Odoo instances, interact with Odoo models, and integrate Odoo ERP functionality into your applications using XML-RPC.",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.js",
