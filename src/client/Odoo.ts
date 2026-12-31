@@ -2,6 +2,9 @@ import { OdooClient, OdooConfig } from 'odoo-xmlrpc-ts';
 import { ModelInstances, ModelConstructor } from '../types/base';
 import * as Models from '../models';
 import { BaseOdooModel } from '../models/odoo';
+import { writeFile } from 'fs/promises';
+import path from 'path';
+import { existsSync } from 'fs';
 // type ModelName = (typeof Models)[keyof typeof Models];
 export class Odoo {
     readonly client: OdooClient;

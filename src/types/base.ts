@@ -22,30 +22,15 @@ type Operator =
     | 'any'
     | 'not any';
 
-export type OdooType<T extends OdooFieldType> = OdooFieldTypeMap[T];
-type OdooFieldTypeMap = {
-    char: string;
-    text: string;
-    html: string;
-    selection: string;
-    boolean: boolean;
-    integer: number;
-    float: number;
-    monetary: number;
-    date: string;
-    datetime: string;
-    many2one: number | false;
-    one2many: number[];
-    many2many: number[];
-    binary: string | false;
-    properties: Record<string, unknown> | false;
-};
+export type Field<T extends object> = keyof T & string;
 
-type OdooFieldType = keyof OdooFieldTypeMap;
+type Term<T> = keyof T & string;
 
-type Field = string;
+export type OdooDomainBase<T extends object, K extends Term<T> = Term<T>> = K extends keyof T
+    ? [K, Operator, T[K] | T[K][] | boolean]
+    : never;
 
-export type OdooDomain = [Field, Operator, any][] | [];
+export type OdooDomain<T extends object> = OdooDomainBase<T>[];
 
 export type OdooOptions = {
     limit?: number;
@@ -55,8 +40,6 @@ export type OdooOptions = {
     [propname: string]: any;
 };
 
-export type OdooValues = Record<string, unknown> | Record<string, unknown>[];
-
 type UncapitalizeFirst<S extends string> = S extends `${infer First}${infer Rest}`
     ? `${Lowercase<First>}${Rest}`
     : S;
@@ -65,7 +48,9 @@ type RemoveModelSuffix<S extends string> = S extends `${infer Name}Model`
     ? UncapitalizeFirst<Name>
     : UncapitalizeFirst<S>;
 
-export type ModelConstructor = new (client: OdooClient) => BaseOdooModel<object>;
+export type ModelClass = (typeof Models)[keyof typeof Models];
+
+export type ModelConstructor = new (client: OdooClient) => BaseOdooModel<ModelClass>;
 
 export type ModelRegistry = typeof Models;
 
