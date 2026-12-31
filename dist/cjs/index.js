@@ -28,5 +28,6 @@ var __exportStar =
     };
 Object.defineProperty(exports, '__esModule', { value: true });
 __exportStar(require('./models'), exports);
+__exportStar(require('./models/odoo'), exports);
 __exportStar(require('./client/Odoo'), exports);
 __exportStar(require('./types'), exports);

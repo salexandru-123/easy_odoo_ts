@@ -1,111 +1,121 @@
-# Deployment Guide(For Contributors/Maintainers)
+# Release and deployment guide
 
-This document outlines the process for deploying new versions of `easy_odoo_ts` to npm and GitHub Packages.
+This guide documents the current release process for `easy_odoo_ts`: commit the
+release changes, bump the package version with pnpm, push the generated tag, and
+publish a GitHub release.
 
-## Prerequisites
+## Before releasing
 
-1. Ensure you have an npm account and are logged in:
+Start from the branch you intend to release (normally `main`) and make sure the
+working tree contains only the changes you intend to ship. Run the checks
+locally:
 
 ```bash
-npm login
+pnpm run type-check
+pnpm test
+pnpm run lint
+pnpm run build
 ```
 
-2. Make sure you have the following GitHub repository secrets configured:
+The GitHub Actions release workflows need the repository's `NPM_TOKEN` secret
+to publish to npm. GitHub provides `GITHUB_TOKEN` automatically for workflow
+operations; it does not need to be added as a repository secret.
 
-- `NPM_TOKEN`: Your npm access token
-- `GITHUB_TOKEN`: Automatically provided by GitHub
+## Release steps
 
-## Automated Deployment
+### 1. Commit the release changes
 
-We use GitHub Actions for automated deployments. The process is triggered when a new release is created on GitHub.
-
-### Steps for Creating a New Release
-
-1. Update version in package.json:
+Stage and commit the changes you intend to include:
 
 ```bash
-{
-  "name": "easy_odoo_ts",
-  "version": "X.Y.Z", // Update this
-  ...
-}
-```
-
-OR
-
-```bash
-pnpm version [patch | minor | major]
-```
-
-2. Create and push a new git tag:
-
-```bash
+git status
 git add .
-git commit -m "chore: prepare vX.Y.Z release"
-git push origin main --follow-tags
+git commit -m "chore: prepare release"
 ```
 
-3. Create a new release on GitHub:
+### 2. Bump the version and create its tag
 
-- Navigate to the repository on GitHub
-- Go to "Releases"
-- Click "Create a new release"
-- Select the tag you just created
-- Add release notes
-- Publish the release
-
-The GitHub Actions workflow will automatically:
-
-- Run tests
-- Build the package
-- Publish to npm registry
-
-## Version Guidelines
-
-We follow semantic versioning (MAJOR.MINOR.PATCH):
-
-- MAJOR: Breaking changes
-- MINOR: New features (backwards compatible)
-- PATCH: Bug fixes (backwards compatible)
-
-## Verification
-
-After deployment, verify the package is available:
+Choose one version bump:
 
 ```bash
-npm info easy_odoo_ts
-```
-
-Users can then install the package using:
-
-```bash
-npm install easy_odoo_ts
+pnpm version patch
 # or
-pnpm add easy_odoo_ts
+pnpm version minor
+# or
+pnpm version major
+```
+
+Use `patch` for backwards-compatible fixes, `minor` for backwards-compatible
+features, and `major` for breaking changes. `pnpm version` updates the package
+version and lockfile, creates a version commit and tag, and runs the version
+lifecycle scripts. Check the output to see the exact tag name.
+
+### 3. Push the version commit and tag
+
+The normal explicit push command is:
+
+```bash
+git push --follow-tags
+```
+
+**This repository currently has a `postversion` script** in `package.json` that
+runs `git push && git push --tags` as part of step 2. That means the branch and
+tags are usually pushed before `pnpm version` finishes, making this explicit
+push redundant. Verify that the version commit and generated tag are on the
+remote; run the command above only if they are not. Avoid running the version
+bump a second time if the push hook reports an error.
+
+### 4. Publish a GitHub release
+
+After confirming the tag is present on GitHub:
+
+1. Open the repository's **Releases** page and choose **Draft a new release**.
+2. Select the tag created in step 2. Do not create a different tag.
+3. Add a release title and notes describing the changes.
+4. Publish the release.
+
+## What runs on GitHub
+
+The release workflows build and publish the package to npm:
+
+- [release.yml](.github/workflows/release.yml) listens for the `release.created`
+  event.
+- [npm-publish.yml](.github/workflows/npm-publish.yml) listens for the
+  `release.published` event.
+
+Both workflows currently contain npm publish steps. Creating and then
+publishing a release can therefore start both workflows and cause two attempts
+to publish the same package version. Check the Actions page after publishing;
+only one workflow can successfully publish a given version to npm. The
+workflow behavior is documented here but is not changed by this guide.
+
+## Verify the release
+
+Check that the release workflows completed successfully in the repository's
+**Actions** tab, then verify that npm has the new version:
+
+```bash
+npm view easy_odoo_ts@X.Y.Z version
+```
+
+Replace `X.Y.Z` with the version in `package.json`. A published version can be
+installed with:
+
+```bash
+npm install easy_odoo_ts@X.Y.Z
 ```
 
 ## Troubleshooting
 
-If deployment fails:
-
-1. Check GitHub Actions logs for errors
-2. Verify all required secrets are properly set
-3. Ensure your npm token has not expired
-4. Verify the version number is not already published
-5. Check if the package name is available on npm
-
-## Post-Deployment
-
-After successful deployment:
-
-1. Verify the package works by installing it in a test project
-2. Update documentation if needed
-3. Notify users of new release through appropriate channels
-4. Monitor for any reported issues
-
-## Notes
-
-- Always test thoroughly before deploying
-- Keep release notes clear and comprehensive
-- Follow semantic versioning strictly
-- Update changelog with each release
+- **The version or tag already exists:** npm versions cannot be overwritten.
+  Choose the next appropriate version and create a new tag rather than reusing
+  the published version.
+- **The version command fails during `postversion`:** it may have created the
+  version commit and tag before its push failed. Inspect `git status`,
+  `git log -1`, and `git tag --list` before taking action; do not run
+  `pnpm version` again until you know whether the version commit/tag exists.
+- **An npm publish job fails:** check the corresponding workflow logs and
+  confirm that the `NPM_TOKEN` secret is valid and has permission to publish
+  this package.
+- **A release workflow fails:** inspect the failed step in the Actions logs.
+  The branch CI workflow is separate from this release procedure.
